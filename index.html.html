@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA STYLE — Персональный AI-стилист по антропометрии и цветотипу</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение редакционных шрифтов Cormorant Garamond и Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#111113',
+            graphite: '#19191D',
+            graphiteLight: '#232329',
+            cream: '#F5EFE6',
+            creamMuted: '#B8B0A4',
+            sandGold: '#D6B17E',
+            sandGoldHover: '#E5C494',
+            terracotta: '#C86D51',
+            borderFashion: '#2A2A32'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Плавные анимации и эстетика глянцевого журнала */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.92); opacity: 0.7; }
+    }
+    .ai-pulse {
+      animation: pulseRing 1.8s infinite ease-in-out;
+    }
+    .gold-border-glow {
+      box-shadow: 0 12px 35px -10px rgba(214, 177, 126, 0.22);
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #111113; }
+    ::-webkit-scrollbar-thumb { background: #2A2A32; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D6B17E; }
+  </style>
+</head>
+<body class="bg-charcoal text-cream font-sans antialiased selection:bg-sandGold selection:text-charcoal">
+
+  <!-- ========================================================= -->
+  <!-- 1. НАВИГАЦИЯ (HEADER)                                     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-charcoal/90 backdrop-blur-md border-b border-borderFashion">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Логотип -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full border border-sandGold/50 bg-graphite flex items-center justify-center text-sandGold group-hover:bg-sandGold group-hover:text-charcoal transition-all duration-300">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wider uppercase text-cream">AURA <span class="text-sandGold italic font-semibold">STYLE</span></span>
+            <span class="block text-[10px] tracking-[0.28em] uppercase text-creamMuted -mt-1">AI Fashion Intelligence</span>
+          </div>
+        </a>
+
+        <!-- Десктоп-меню -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-creamMuted">
+          <a href="#stylist-builder" class="hover:text-sandGold transition-colors">AI-Конструктор</a>
+          <a href="#how-it-works" class="hover:text-sandGold transition-colors">Как это работает</a>
+          <a href="#for-brands" class="hover:text-sandGold transition-colors">Для брендов</a>
+        </nav>
+
+        <!-- Кнопка запуска -->
+        <div class="flex items-center gap-3">
+          <a href="#stylist-builder" class="px-5 py-2.5 rounded-full bg-sandGold hover:bg-sandGoldHover text-charcoal font-semibold text-xs sm:text-sm tracking-wide transition-all gold-border-glow active:scale-95">
+            Подобрать гардероб
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- 2. ПЕРВЫЙ ЭКРАН (HERO SECTION)                           -->
+  <!-- ========================================================= -->
+  <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-borderFashion">
+    <!-- Мягкое атмосферное свечение -->
+    <div class="absolute -top-32 right-1/4 w-[520px] h-[520px] bg-sandGold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-10 w-[360px] h-[360px] bg-terracotta/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Левая колонка: Оффер -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-graphite border border-borderFashion text-xs font-medium text-sandGold">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            Алгоритм персонального стайлинга • Версия 3.4
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[66px] font-bold tracking-tight text-cream leading-[1.05]">
+            Ваш персональный <span class="text-sandGold italic">AI-стилист</span>
+          </h1>
+
+          <p class="text-creamMuted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Подбор идеального гардероба по вашей антропометрии, подтону кожи и геометрии черт лица. Узнайте, какие силуэты вытягивают пропорции, какие оттенки освежают лицо и получите 3 готовых капсульных образа за 45 секунд.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#stylist-builder" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sandGold hover:bg-sandGoldHover text-charcoal font-bold text-sm uppercase tracking-widest transition-all gold-border-glow text-center active:scale-95">
+              Подобрать гардероб
+            </a>
+            <a href="#how-it-works" class="w-full sm:w-auto px-8 py-4 rounded-full bg-graphite hover:bg-graphiteLight border border-borderFashion text-cream font-medium text-sm tracking-wide transition-all text-center">
+              Как работает алгоритм
+            </a>
+          </div>
+
+          <!-- Показатели сервиса -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-borderFashion/80 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-sandGold">98%</div>
+              <p class="text-xs text-creamMuted mt-0.5">Точность попадания в крой</p>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-cream">45 сек</div>
+              <p class="text-xs text-creamMuted mt-0.5">Время глубокого анализа</p>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-terracotta">Бесплатно</div>
+              <p class="text-xs text-creamMuted mt-0.5">Персональный стиль-гайд</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Визуальная демонстрация анализа (Карточка примера) -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-graphite border border-borderFashion p-6 sm:p-7 shadow-2xl gold-border-glow">
+            <!-- Шапка карточки -->
+            <div class="flex items-center justify-between pb-4 border-b border-borderFashion">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-sandGold font-semibold">Пример AI-профиля</span>
+                <h3 class="font-serif text-xl font-bold text-cream mt-0.5">Силуэт: Песочные часы • Тёплый подтон</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-terracotta/15 border border-terracotta/40 text-terracotta text-[11px] font-bold">
+                Match 97%
+              </span>
+            </div>
+
+            <!-- Визуальные блоки анализа -->
+            <div class="mt-5 space-y-4">
+              <!-- Цветовая карта -->
+              <div class="p-4 rounded-2xl bg-charcoal border border-borderFashion">
+                <div class="flex items-center justify-between text-xs text-creamMuted mb-2.5">
+                  <span>Рекомендуемая палитра под тон кожи:</span>
+                  <span class="text-sandGold font-medium">Тёплая осень / Крем</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full border border-white/20 shadow-inner" style="background-color: #E8DEC8;" title="Сливочный экрю"></div>
+                  <div class="w-8 h-8 rounded-full border border-white/20 shadow-inner" style="background-color: #C86D51;" title="Терракотовый"></div>
+                  <div class="w-8 h-8 rounded-full border border-white/20 shadow-inner" style="background-color: #556B2F;" title="Оливковый хаки"></div>
+                  <div class="w-8 h-8 rounded-full border border-white/20 shadow-inner" style="background-color: #3E2723;" title="Горький шоколад"></div>
+                  <div class="w-8 h-8 rounded-full border border-white/20 shadow-inner" style="background-color: #D6B17E;" title="Песочное золото"></div>
+                </div>
+              </div>
+
+              <!-- Геометрия кроя и лица -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderFashion">
+                  <span class="text-[10px] uppercase tracking-wider text-creamMuted block">Идеальный крой</span>
+                  <span class="text-sm font-semibold text-cream mt-1 block">Акцент на талии, V-вырез, струящиеся ткани</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-charcoal border border-borderFashion">
+                  <span class="text-[10px] uppercase tracking-wider text-creamMuted block">Черты лица</span>
+                  <span class="text-sm font-semibold text-cream mt-1 block">Мягкие лацканы, округлые серьги-кольца</span>
+                </div>
+              </div>
+
+              <!-- Мини-превью готового лука -->
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-graphiteLight to-charcoal border border-sandGold/30 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-sandGold font-bold">Капсула №1 • Smart Casual</span>
+                  <p class="text-xs sm:text-sm text-cream mt-0.5">Приталенный блейзер экрю + брюки палаццо + лоферы</p>
+                </div>
+                <a href="#stylist-builder" class="shrink-0 w-9 h-9 rounded-full bg-sandGold text-charcoal flex items-center justify-center font-bold hover:scale-105 transition-transform" title="Создать свой профиль">
+                  →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 3. ИНТЕРАКТИВНЫЙ AI-КОНСТРУКТОР (4 ШАГА + РЕЗУЛЬТАТ)      -->
+  <!-- ========================================================= -->
+  <section id="stylist-builder" class="py-16 sm:py-24 border-b border-borderFashion">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Заголовок секции -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-sandGold text-xs font-bold uppercase tracking-[0.25em]">Персональный подбор</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mt-2">AI-конструктор вашего стиля</h2>
+        <p class="text-creamMuted text-sm sm:text-base mt-2">
+          Ответьте на 4 точных вопроса об особенностях вашей внешности, чтобы нейросеть сформировала индивидуальный гардероб.
+        </p>
+      </div>
+
+      <!-- ОСНОВНОЙ КОНТЕЙНЕР КВИЗА -->
+      <div id="quiz-container" class="bg-graphite border border-borderFashion rounded-3xl p-6 sm:p-10 shadow-2xl">
+        
+        <!-- Прогресс-бар -->
+        <div class="mb-8">
+          <div class="flex items-center justify-between text-xs font-medium mb-2.5">
+            <span id="step-indicator" class="text-sandGold uppercase tracking-widest font-bold">Шаг 1 из 4</span>
+            <span id="step-title-hint" class="text-creamMuted">Пол и архитектура телосложения</span>
+          </div>
+          <div class="w-full h-2 bg-charcoal rounded-full overflow-hidden border border-borderFashion">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-terracotta to-sandGold transition-all duration-500 rounded-full" style="width: 25%;"></div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- ШАГ 1: ПОЛ И ТИП ТЕЛОСЛОЖЕНИЯ                        -->
+        <!-- ===================================================== -->
+        <div id="step-1" class="quiz-step animate-fade-up space-y-6">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">1. Выберите пол и тип телосложения</h3>
+            <p class="text-xs sm:text-sm text-creamMuted mt-1">Это поможет определить правильные пропорции длины, посадки и баланс объемов.</p>
+          </div>
+
+          <!-- Переключатель пола -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-creamMuted mb-2.5">Для кого подбираем гардероб?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-md" id="gender-selector">
+              <button type="button" onclick="selectGender('female', this)" class="gender-btn active py-3 px-4 rounded-2xl bg-sandGold text-charcoal font-bold text-sm transition-all flex items-center justify-center gap-2">
+                <span>Женский гардероб</span>
+              </button>
+              <button type="button" onclick="selectGender('male', this)" class="gender-btn py-3 px-4 rounded-2xl bg-charcoal border border-borderFashion text-creamMuted hover:text-cream font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                <span>Мужской гардероб</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Карточки типов фигуры -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-creamMuted mb-3">Какой силуэт ближе всего к вашим пропорциям?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="body-options">
+              
+              <!-- Песочные часы -->
+              <button type="button" onclick="selectOption('body', 'hourglass', this)" class="opt-card active text-left p-4 rounded-2xl bg-graphiteLight border-2 border-sandGold transition-all hover:bg-graphiteLight">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-sandGold/15 text-sandGold flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12l-4 9 4 9H6l4-9-4-9z"/></svg>
+                  </span>
+                  <span class="check-dot w-4 h-4 rounded-full bg-sandGold flex items-center justify-center text-[10px] text-charcoal font-bold">✓</span>
+                </div>
+                <div class="font-bold text-cream text-base">Песочные часы</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Плечи и бедра примерно равны по ширине, ярко выраженная линия талии.</p>
+              </button>
+
+              <!-- Прямоугольник -->
+              <button type="button" onclick="selectOption('body', 'rectangle', this)" class="opt-card text-left p-4 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-white/5 text-sandGold flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>
+                  </span>
+                  <span class="check-dot hidden w-4 h-4 rounded-full bg-sandGold items-center justify-center text-[10px] text-charcoal font-bold">✓</span>
+                </div>
+                <div class="font-bold text-cream text-base">Прямоугольник</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Плечи, талия и бедра находятся примерно на одной вертикальной линии.</p>
+              </button>
+
+              <!-- Треугольник / Атлетическое -->
+              <button type="button" onclick="selectOption('body', 'triangle', this)" class="opt-card text-left p-4 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-white/5 text-sandGold flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L19 20H5L12 3z"/></svg>
+                  </span>
+                  <span class="check-dot hidden w-4 h-4 rounded-full bg-sandGold items-center justify-center text-[10px] text-charcoal font-bold">✓</span>
+                </div>
+                <div class="font-bold text-cream text-base">Треугольник (Груша)</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Бедра шире линии плеч, акцентная нижняя часть и узкий верх.</p>
+              </button>
+
+              <!-- Перевернутый треугольник -->
+              <button type="button" onclick="selectOption('body', 'inverted', this)" class="opt-card text-left p-4 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-white/5 text-sandGold flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14l-7 17L5 4z"/></svg>
+                  </span>
+                  <span class="check-dot hidden w-4 h-4 rounded-full bg-sandGold items-center justify-center text-[10px] text-charcoal font-bold">✓</span>
+                </div>
+                <div class="font-bold text-cream text-base">Перевернутый треугольник</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Атлетичные широкие плечи и спина, более узкие бедра.</p>
+              </button>
+
+              <!-- Овал -->
+              <button type="button" onclick="selectOption('body', 'oval', this)" class="opt-card text-left p-4 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="w-9 h-9 rounded-xl bg-white/5 text-sandGold flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="6" ry="9"/></svg>
+                  </span>
+                  <span class="check-dot hidden w-4 h-4 rounded-full bg-sandGold items-center justify-center text-[10px] text-charcoal font-bold">✓</span>
+                </div>
+                <div class="font-bold text-cream text-base">Овал (Мягкий силуэт)</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Плавные линии корпуса, основной объем сосредоточен в центральной зоне.</p>
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- ШАГ 2: ОТТЕНОК КОЖИ И ПОДТОН                          -->
+        <!-- ===================================================== -->
+        <div id="step-2" class="quiz-step hidden animate-fade-up space-y-6">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">2. Оттенок кожи и природный подтон</h3>
+            <p class="text-xs sm:text-sm text-creamMuted mt-1">Правильный оттенок у лица убирает следы усталости и делает взгляд ярче без лишних усилий.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="skin-options">
+            
+            <!-- Светлая с холодным подтоном -->
+            <button type="button" onclick="selectOption('skin', 'fair_cool', this)" class="opt-card active text-left p-5 rounded-2xl bg-graphiteLight border-2 border-sandGold transition-all flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full shrink-0 border-2 border-white/30 shadow-lg" style="background: radial-gradient(circle at 30% 30%, #FCEAE6, #E5C5C0);"></div>
+              <div>
+                <div class="font-bold text-cream text-base">Светлая с холодным подтоном</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Фарфоровая или розоватая кожа, вены на запястье кажутся голубоватыми, лучше смотрится серебро.</p>
+              </div>
+            </button>
+
+            <!-- Светлая с теплым подтоном -->
+            <button type="button" onclick="selectOption('skin', 'fair_warm', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full shrink-0 border-2 border-white/30 shadow-lg" style="background: radial-gradient(circle at 30% 30%, #FBE6D4, #E2BE9F);"></div>
+              <div>
+                <div class="font-bold text-cream text-base">Светлая с тёплым подтоном</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Оттенок слоновой кости, персиковый или золотистый румянец, гармонично смотрится золото.</p>
+              </div>
+            </button>
+
+            <!-- Смуглая / Оливковая -->
+            <button type="button" onclick="selectOption('skin', 'olive_medium', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full shrink-0 border-2 border-white/30 shadow-lg" style="background: radial-gradient(circle at 30% 30%, #D9B38C, #A67C52);"></div>
+              <div>
+                <div class="font-bold text-cream text-base">Смуглая / Оливковая</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Кожа легко загорает, имеет теплый медовый или нейтральный оливковый отлив.</p>
+              </div>
+            </button>
+
+            <!-- Темная / Насыщенная -->
+            <button type="button" onclick="selectOption('skin', 'deep_rich', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50 flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full shrink-0 border-2 border-white/30 shadow-lg" style="background: radial-gradient(circle at 30% 30%, #8D5524, #4A2C11);"></div>
+              <div>
+                <div class="font-bold text-cream text-base">Тёмная / Насыщенная</div>
+                <p class="text-xs text-creamMuted mt-1 leading-relaxed">Глубокий бронзовый или шоколадный оттенок кожи, который эффектно контрастирует с чистыми тонами.</p>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- ШАГ 3: ЧЕРТЫ ЛИЦА И ГЕОМЕТРИЯ                        -->
+        <!-- ===================================================== -->
+        <div id="step-3" class="quiz-step hidden animate-fade-up space-y-6">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">3. Черты лица и геометрия линий</h3>
+            <p class="text-xs sm:text-sm text-creamMuted mt-1">Линии портретной зоны диктуют форму вырезов, ширину лацканов, оправу очков и форму украшений.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="face-options">
+            
+            <!-- Мягкие / Округлые -->
+            <button type="button" onclick="selectOption('face', 'soft', this)" class="opt-card active text-left p-5 rounded-2xl bg-graphiteLight border-2 border-sandGold transition-all">
+              <div class="w-11 h-11 rounded-full bg-sandGold/15 text-sandGold flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg>
+              </div>
+              <div class="font-bold text-cream text-base">Мягкие / Округлые</div>
+              <p class="text-xs text-creamMuted mt-1.5 leading-relaxed">Плавный овал лица, мягкий подбородок и округлые щеки. Требуют структурных вертикалей для баланса.</p>
+            </button>
+
+            <!-- Чёткие / Угловатые -->
+            <button type="button" onclick="selectOption('face', 'angular', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+              <div class="w-11 h-11 rounded-xl bg-white/5 text-sandGold flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3 20 9 17 20 7 20 4 9 12 3"/></svg>
+              </div>
+              <div class="font-bold text-cream text-base">Чёткие / Угловатые</div>
+              <p class="text-xs text-creamMuted mt-1.5 leading-relaxed">Выраженные скулы, четкая линия челюсти, графичные брови. Отлично держат острые воротники и геометрию.</p>
+            </button>
+
+            <!-- Сбалансированные / Овальные -->
+            <button type="button" onclick="selectOption('face', 'balanced', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+              <div class="w-11 h-11 rounded-2xl bg-white/5 text-sandGold flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="6.5" ry="9"/></svg>
+              </div>
+              <div class="font-bold text-cream text-base">Сбалансированные / Овальные</div>
+              <p class="text-xs text-creamMuted mt-1.5 leading-relaxed">Пропорциональные черты без резких углов. Универсальная база для классических и асимметричных вырезов.</p>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- ШАГ 4: ЦЕЛЬ И НАСТРОЕНИЕ ГАРДЕРОБА                    -->
+        <!-- ===================================================== -->
+        <div id="step-4" class="quiz-step hidden animate-fade-up space-y-6">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream">4. Цель и эстетика гардероба</h3>
+            <p class="text-xs sm:text-sm text-creamMuted mt-1">Под какие задачи AI-стилист соберет ваши 3 капсульных образа прямо сейчас?</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="goal-options">
+            
+            <button type="button" onclick="selectOption('goal', 'casual', this)" class="opt-card active text-left p-5 rounded-2xl bg-graphiteLight border-2 border-sandGold transition-all">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-cream text-base">Повседневный Casual</span>
+                <span class="text-xs text-sandGold font-semibold">Комфорт + Эстетика</span>
+              </div>
+              <p class="text-xs text-creamMuted mt-1.5">Базовые вещи на каждый день, которые легко комбинируются между собой.</p>
+            </button>
+
+            <button type="button" onclick="selectOption('goal', 'smart', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-cream text-base">Деловой / Smart Casual</span>
+                <span class="text-xs text-sandGold font-semibold">Статус и уверенность</span>
+              </div>
+              <p class="text-xs text-creamMuted mt-1.5">Для офиса, переговоров, учебы и встреч, где важно произвести сильное впечатление.</p>
+            </button>
+
+            <button type="button" onclick="selectOption('goal', 'evening', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-cream text-base">Вечерний / На выход</span>
+                <span class="text-xs text-sandGold font-semibold">Выразительность</span>
+              </div>
+              <p class="text-xs text-creamMuted mt-1.5">Эффектные образы для свиданий, ужинов, мероприятий и особых случаев.</p>
+            </button>
+
+            <button type="button" onclick="selectOption('goal', 'streetwear', this)" class="opt-card text-left p-5 rounded-2xl bg-charcoal border border-borderFashion transition-all hover:border-sandGold/50">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-cream text-base">Уличный / Streetwear</span>
+                <span class="text-xs text-sandGold font-semibold">Тренды и свобода</span>
+              </div>
+              <p class="text-xs text-creamMuted mt-1.5">Многослойность, актуальные объемы, акцентные фактуры и кроссовки.</p>
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Кнопки навигации по шагам -->
+        <div class="mt-8 pt-6 border-t border-borderFashion flex items-center justify-between gap-4">
+          <button type="button" id="prev-btn" onclick="prevStep()" class="invisible px-6 py-3 rounded-full bg-charcoal border border-borderFashion text-creamMuted hover:text-cream text-sm font-medium transition-colors">
+            ← Назад
+          </button>
+
+          <button type="button" id="next-btn" onclick="nextStep()" class="px-8 py-3.5 rounded-full bg-sandGold hover:bg-sandGoldHover text-charcoal font-bold text-sm tracking-wide transition-all gold-border-glow active:scale-95">
+            Следующий шаг →
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- ЭКРАН ЗАГРУЗКИ (НЕЙРОСЕТЕВОЙ АНАЛИЗ 1.2 СЕК)          -->
+      <!-- ===================================================== -->
+      <div id="ai-loader" class="hidden bg-graphite border border-sandGold/40 rounded-3xl p-12 sm:p-16 text-center shadow-2xl">
+        <div class="w-20 h-20 rounded-full border-2 border-sandGold/40 bg-charcoal flex items-center justify-center mx-auto ai-pulse text-sandGold">
+          <svg class="w-9 h-9 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream mt-6">Анализируем пропорции и цветотип...</h3>
+        <p id="loader-subtext" class="text-xs sm:text-sm text-creamMuted mt-2">Сопоставляем антропометрию с 1 400+ лекалами и подбираем цветовую карту</p>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- ЭКРАН РЕЗУЛЬТАТОВ (ПЕРСОНАЛЬНЫЙ ПРОФИЛЬ СТИЛЯ)        -->
+      <!-- ===================================================== -->
+      <div id="ai-results" class="hidden animate-fade-up space-y-8">
+        
+        <!-- Верхняя панель управления результатом -->
+        <div class="bg-graphite border border-sandGold/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 gold-border-glow">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-sandGold">Персональный ДНК-профиль сформирован</span>
+            <h3 id="result-headline" class="font-serif text-2xl sm:text-4xl font-bold text-cream mt-1">Ваш идеальный стиль-гайд</h3>
+            <p id="result-tags" class="text-xs sm:text-sm text-creamMuted mt-1"></p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="copyStyleGuide()" class="px-5 py-3 rounded-full bg-sandGold hover:bg-sandGoldHover text-charcoal font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+              <span>Скопировать стиль-гайд</span>
+            </button>
+            <button type="button" onclick="restartQuiz()" class="px-5 py-3 rounded-full bg-charcoal hover:bg-graphiteLight border border-borderFashion text-cream text-xs sm:text-sm font-medium transition-colors">
+              Пройти заново ↺
+            </button>
+          </div>
+        </div>
+
+        <!-- Сетка рекомендаций: Силуэт, Палитра, Портретная зона -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Блок 1: Силуэт и крой -->
+          <div class="lg:col-span-6 bg-graphite border border-borderFashion rounded-3xl p-6 sm:p-7 space-y-4">
+            <div class="flex items-center gap-2.5 text-sandGold">
+              <span class="text-lg">✦</span>
+              <h4 class="font-serif text-2xl font-bold text-cream">Идеальный силуэт и крой</h4>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal border border-emerald-500/20">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1.5">✓ Что носить (работает на пропорции):</div>
+              <p id="res-wear" class="text-sm text-cream leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal border border-terracotta/25">
+              <div class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1.5">✕ Чего лучше избегать:</div>
+              <p id="res-avoid" class="text-sm text-creamMuted leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Блок 2: Цветовая палитра и Черты лица -->
+          <div class="lg:col-span-6 bg-graphite border border-borderFashion rounded-3xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center gap-2.5 text-sandGold mb-3">
+                <span class="text-lg">✦</span>
+                <h4 class="font-serif text-2xl font-bold text-cream">Ваша цветовая палитра</h4>
+              </div>
+              <p id="res-palette-desc" class="text-xs text-creamMuted mb-4"></p>
+              <div id="res-swatches" class="grid grid-cols-3 sm:grid-cols-5 gap-3">
+                <!-- Генерируется через JS -->
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-borderFashion">
+              <div class="flex items-center gap-2 text-sandGold mb-2">
+                <span class="text-sm">✦</span>
+                <h5 class="font-serif text-xl font-bold text-cream">Вырезы, воротники и аксессуары</h5>
+              </div>
+              <p id="res-face-advice" class="text-sm text-creamMuted leading-relaxed"></p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3 Готовых капсульных образа -->
+        <div class="pt-4">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+            <div>
+              <span class="text-sandGold text-xs font-bold uppercase tracking-[0.2em]">Готовые решения</span>
+              <h4 class="font-serif text-3xl font-bold text-cream mt-1">3 капсульных образа под ваши параметры</h4>
+            </div>
+            <span class="text-xs text-creamMuted">Нажмите на кнопку под образом, чтобы найти похожие вещи</span>
+          </div>
+
+          <div id="capsule-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Карточки луков генерируются через JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 4. БЛОК «КАК ЭТО РАБОТАЕТ»                                -->
+  <!-- ========================================================= -->
+  <section id="how-it-works" class="py-16 sm:py-24 border-b border-borderFashion bg-graphite/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-sandGold text-xs font-bold uppercase tracking-[0.25em]">Методология</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mt-2">Как работает AURA STYLE</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-7 rounded-3xl bg-graphite border border-borderFashion">
+          <div class="font-serif text-4xl font-bold text-sandGold mb-4">01</div>
+          <h3 class="font-serif text-2xl font-bold text-cream mb-2">Геометрия и баланс</h3>
+          <p class="text-sm text-creamMuted leading-relaxed">
+            Алгоритм учитывает соотношение плеч, талии и бедер, чтобы с помощью правильной длины жакетов, посадки брюк и вертикальных линий выстроить эталонный силуэт.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-graphite border border-borderFashion">
+          <div class="font-serif text-4xl font-bold text-sandGold mb-4">02</div>
+          <h3 class="font-serif text-2xl font-bold text-cream mb-2">Колористика портретной зоны</h3>
+          <p class="text-sm text-creamMuted leading-relaxed">
+            Подбираем оттенки, которые резонируют с температурой вашей кожи — вещи у лица работают как естественный софтбокс и освежают тон без лишнего макияжа.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-graphite border border-borderFashion">
+          <div class="font-serif text-4xl font-bold text-sandGold mb-4">03</div>
+          <h3 class="font-serif text-2xl font-bold text-cream mb-2">Капсульная сочетаемость</h3>
+          <p class="text-sm text-creamMuted leading-relaxed">
+            Все 3 предложенных образа легко миксуются между собой: меняя только обувь или верхний слой, вы получаете до 9 разных комплектов из базового набора вещей.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. БЛОК ДЛЯ БРЕНДОВ И РЕКЛАМОДАТЕЛЕЙ                      -->
+  <!-- ========================================================= -->
+  <section id="for-brands" class="py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-graphiteLight via-graphite to-charcoal border border-sandGold/40 p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 gold-border-glow">
+        <div class="max-w-2xl space-y-4 text-center lg:text-left">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sandGold/15 text-sandGold text-xs font-bold uppercase tracking-widest">
+            Партнерская программа для брендов и магазинов
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-cream leading-tight">
+            Хотите, чтобы ваша одежда рекомендовалась пользователям?
+          </h2>
+          <p class="text-creamMuted text-sm sm:text-base leading-relaxed">
+            Разместите свой бренд в AI-подборке AURA STYLE. Наш алгоритм нативно предлагает ваши вещи именно тем покупателям, которым идеально подходят их лекала и цветовая гамма — это дает в 3 раза выше конверсию в покупку.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <button type="button" onclick="openBrandModal()" class="px-8 py-4 rounded-full bg-sandGold hover:bg-sandGoldHover text-charcoal font-bold text-sm uppercase tracking-wider transition-all shadow-xl active:scale-95">
+            Разместить бренд в подборке
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Футер -->
+  <footer class="border-t border-borderFashion py-8 text-xs text-creamMuted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-serif text-base uppercase tracking-wider text-cream">
+        AURA <span class="text-sandGold italic">STYLE</span> © 2026
+      </div>
+      <div>Персональный AI-стилист по антропометрии и цветотипу.</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ БРЕНДОВ / РЕКЛАМОДАТЕЛЕЙ               -->
+  <!-- ========================================================= -->
+  <div id="brand-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-graphite border border-sandGold/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+      <button type="button" onclick="closeBrandModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-charcoal border border-borderFashion text-creamMuted hover:text-cream flex items-center justify-center">
+        ✕
+      </button>
+
+      <div id="brand-form-view">
+        <span class="text-sandGold text-xs font-bold uppercase tracking-[0.2em]">Сотрудничество</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cream mt-1">Подключить бренд к AI-стилисту</h3>
+        <p class="text-xs text-creamMuted mt-1.5">Оставьте контакты — мы пришлем медиакит и условия интеграции каталога.</p>
+
+        <form onsubmit="submitBrandForm(event)" class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs text-creamMuted uppercase tracking-wider mb-1">Название бренда или магазина</label>
+            <input type="text" required placeholder="Например: MONOCHROME / Studio 29" class="w-full bg-charcoal border border-borderFashion focus:border-sandGold rounded-xl px-4 py-3 text-sm text-cream outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-creamMuted uppercase tracking-wider mb-1">Ссылка на сайт или Instagram</label>
+            <input type="text" required placeholder="https://..." class="w-full bg-charcoal border border-borderFashion focus:border-sandGold rounded-xl px-4 py-3 text-sm text-cream outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-creamMuted uppercase tracking-wider mb-1">Telegram / WhatsApp или Email</label>
+            <input type="text" required placeholder="@username или почта" class="w-full bg-charcoal border border-borderFashion focus:border-sandGold rounded-xl px-4 py-3 text-sm text-cream outline-none" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-sandGold hover:bg-sandGoldHover text-charcoal font-bold text-sm uppercase tracking-wider transition-all">
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+
+      <div id="brand-success-view" class="hidden text-center py-6 space-y-3">
+        <div class="w-14 h-14 rounded-full bg-sandGold/20 text-sandGold flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+        <h4 class="font-serif text-2xl font-bold text-cream">Заявка принята!</h4>
+        <p class="text-xs sm:text-sm text-creamMuted">Наш отдел партнерств свяжется с вами в течение рабочего дня и отправит презентацию.</p>
+        <button type="button" onclick="closeBrandModal()" class="mt-3 px-6 py-2.5 rounded-full bg-sandGold text-charcoal font-bold text-xs">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-graphiteLight border border-sandGold text-cream px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: БАЗА ЗНАНИЙ СТИЛИСТА И ЛОГИКА AI-ПОДБОРА      -->
+  <!-- ========================================================= -->
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    // Состояние выбора пользователя
+    const userProfile = {
+      gender: 'female',
+      body: 'hourglass',
+      skin: 'fair_cool',
+      face: 'soft',
+      goal: 'casual'
+    };
+
+    const stepTitles = {
+      1: 'Пол и архитектура телосложения',
+      2: 'Оттенок кожи и природный подтон',
+      3: 'Черты лица и геометрия линий',
+      4: 'Цель и настроение гардероба'
+    };
+
+    // База знаний по типам фигуры
+    const bodyKnowledge = {
+      hourglass: {
+        name: 'Песочные часы',
+        wear: 'Приталенные силуэты, запа́х (платья и жакеты на запах), брюки и юбки с высокой посадкой, ремни на талии, мягкие струящиеся ткани, повторяющие естественные изгибы.',
+        avoid: 'Бесформенный оверсайз без акцента на талии, мешковатые прямые балахоны и слишком жесткие квадратные жакеты, скрывающие пропорции.'
+      },
+      rectangle: {
+        name: 'Прямоугольник',
+        wear: 'Многослойность (расстегнутый жакет или кардиган поверх топа), полуприлегающий крой, структурные плечи, асимметрия, защипы на брюках и акцентные ремни.',
+        avoid: 'Слишком обтягивающий тонкий трикотаж без второго слоя и заниженная посадка, визуально удлиняющая торс.'
+      },
+      triangle: {
+        name: 'Треугольник (Груша)',
+        wear: 'Акцент на плечевой пояс и портретную зону: структурированные пиджаки, лодочки и V-вырезы, светлый верх в сочетании с темным прямым или слегка расклешенным низом.',
+        avoid: 'Накладные карманы на бедрах, укороченные топы, заканчивающиеся на самой широкой линии бедер, и обтягивающие скинни.'
+      },
+      inverted: {
+        name: 'Перевернутый треугольник',
+        wear: 'Глубокий V-вырез, мягкая линия плеча (реглан), акцент на нижней части тела: широкие брюки палаццо, прямые джинсы, юбки А-силуэта и светлый низ.',
+        avoid: 'Подплечники, рукава-фонарики, вырез «лодочка» и массивный декор в области плеч.'
+      },
+      oval: {
+        name: 'Овал (Мягкий силуэт)',
+        wear: 'Монохромные вертикали цвета, удлиненные жилеты и кардиганы нараспашку, V-образные вырезы, брюки со стрелками и плотные матовые ткани, держащие форму.',
+        avoid: 'Контрастное деление фигуры пополам горизонтальной линией, тонкий блестящий трикотаж и тугие резинки на талии.'
+      }
+    };
+
+    // База знаний по цветотипам кожи
+    const skinKnowledge = {
+      fair_cool: {
+        name: 'Светлая с холодным подтоном',
+        desc: 'Вам идеально подходят благородные прохладные и пыльные оттенки с голубым или серебристым подтоном — они делают тон кожи фарфоровым и свежим.',
+        colors: [
+          { name: 'Молочный', hex: '#F4F1EA' },
+          { name: 'Пыльная роза', hex: '#C99E9E' },
+          { name: 'Холодный тауп', hex: '#8E8682' },
+          { name: 'Глубокий синий', hex: '#1E2F4D' },
+          { name: 'Изумрудный', hex: '#1D5B4F' }
+        ]
+      },
+      fair_warm: {
+        name: 'Светлая с тёплым подтоном',
+        desc: 'Мягкие сливочные, песочные и тёплые природные оттенки подчеркивают золотистое свечение кожи и убирают любую бледность.',
+        colors: [
+          { name: 'Сливочный экрю', hex: '#EFE5D1' },
+          { name: 'Карамель', hex: '#C68B59' },
+          { name: 'Терракота', hex: '#C86D51' },
+          { name: 'Тёплый оливковый', hex: '#6B7042' },
+          { name: 'Шоколад', hex: '#4A3222' }
+        ]
+      },
+      olive_medium: {
+        name: 'Смуглая / Оливковая',
+        desc: 'Сложные земляные, пряные и глубокие природные цвета идеально гармонируют с оливковым и медовым подтоном кожи.',
+        colors: [
+          { name: 'Тёплый песок', hex: '#D6B17E' },
+          { name: 'Охра', hex: '#B87333' },
+          { name: 'Хаки', hex: '#4F583B' },
+          { name: 'Бордовый', hex: '#6E2633' },
+          { name: 'Графит', hex: '#2B2B30' }
+        ]
+      },
+      deep_rich: {
+        name: 'Тёмная / Насыщенная',
+        desc: 'Насыщенная кожа великолепно раскрывается на контрасте с чистыми светлыми тонами, теплым золотом и глубокими королевскими оттенками.',
+        colors: [
+          { name: 'Слоновая кость', hex: '#F7F2E7' },
+          { name: 'Шафран', hex: '#D99B26' },
+          { name: 'Кобальт', hex: '#1D4ED8' },
+          { name: 'Терракотовый', hex: '#C86D51' },
+          { name: 'Белоснежный', hex: '#FFFFFF' }
+        ]
+      }
+    };
+
+    // База знаний по чертам лица
+    const faceKnowledge = {
+      soft: {
+        name: 'Мягкие / Округлые черты',
+        advice: 'Чтобы добавить портретной зоне выразительности, выбирайте V-образные вырезы, расстегнутые воротники рубашек, удлиненные серьги или вертикальные цепочки. Оправы очков — с легким углом (вайфареры или «кошачий глаз»).'
+      },
+      angular: {
+        name: 'Чёткие / Угловатые черты',
+        advice: 'Ваша сильная сторона — графичность. Отлично смотрятся острые воротники рубашек, структурные лацканы пиджаков, водолазки с высоким горлом, а также овальные аксессуары для мягкого контраста.'
+      },
+      balanced: {
+        name: 'Сбалансированные / Овальные черты',
+        advice: 'Вам подходит практически любая геометрия вырезов: от классического круглого и лодочки до асимметрии и открытых плеч. Выбирайте размер аксессуаров пропорционально масштабу черт лица.'
+      }
+    };
+
+    // Генератор 3 капсульных образов с учетом пола и цели
+    function generateCapsules(profile) {
+      const isMale = profile.gender === 'male';
+      const goal = profile.goal;
+
+      const database = {
+        female: {
+          casual: [
+            {
+              tag: 'Капсула 01 • База на каждый день',
+              title: 'Расслабленная элегантность',
+              top: 'Лонгслив из плотного хлопка с V-вырезом + расстегнутая рубашка оверсайз',
+              bottom: 'Прямые джинсы с высокой посадкой без потертостей',
+              shoes: 'Минималистичные кожаные кеды или замшевые лоферы',
+              accessory: 'Тонкий кожаный ремень и лаконичная сумка-тоут',
+              query: 'прямые джинсы с высокой посадкой и лоферы'
+            },
+            {
+              tag: 'Капсула 02 • Уютный трикотаж',
+              title: 'Мягкий монохром',
+              top: 'Джемпер из мериноса в оттенке вашей палитры, заправленный спереди',
+              bottom: 'Брюки прямого кроя со стрелками из струящейся вискозы',
+              shoes: 'Ботильоны на устойчивом каблуке или слингбэки',
+              accessory: 'Серьги-кольца среднего диаметра и часы на кожаном ремешке',
+              query: 'брюки палаццо со стрелками и джемпер меринос'
+            },
+            {
+              tag: 'Капсула 03 • Городской шик',
+              title: 'Структура и легкость',
+              top: 'Базовый топ в рубчик + удлиненный кардиган или тренч',
+              bottom: 'Юбка миди А-силуэта из плотного сатина',
+              shoes: 'Остроносые балетки или аккуратные кроссовки в ретро-стиле',
+              accessory: 'Структурная сумка кросс-боди и солнцезащитные очки',
+              query: 'атласная юбка миди и тренч женский'
+            }
+          ],
+          smart: [
+            {
+              tag: 'Капсула 01 • Деловой стиль',
+              title: 'Архитектурный костюм',
+              top: 'Однобортный жакет с четкой линией плеча + шелковый топ с V-вырезом',
+              bottom: 'Брюки полной длины с высокой посадкой, вытягивающие силуэт',
+              shoes: 'Классические лодочки или кожаные лоферы на тонкой подошве',
+              accessory: 'Минималистичные серьги и жесткий портфель/тоут',
+              query: 'женский брючный костюм с жакетом'
+            },
+            {
+              tag: 'Капсула 02 • Smart Casual',
+              title: 'Интеллектуальная классика',
+              top: 'Приталенная рубашка из поплина + трикотажный жилет',
+              bottom: 'Юбка-карандаш миди с разрезом спереди',
+              shoes: 'Ботильоны-чулки или туфли киттен-хил',
+              accessory: 'Тонкий ремень с матовой пряжкой',
+              query: 'рубашка поплин и юбка миди с разрезом'
+            },
+            {
+              tag: 'Капсула 03 • Переговоры',
+              title: 'Мягкая сила',
+              top: 'Блуза с запа́хом из струящейся ткани в оттенке вашей палитры',
+              bottom: 'Широкие брюки палаццо со складками у талии',
+              shoes: 'Туфли с закрытым мысом на каблуке 5 см',
+              accessory: 'Лаконичное колье и часы',
+              query: 'блуза на запах и брюки палаццо'
+            }
+          ],
+          evening: [
+            {
+              tag: 'Капсула 01 • Коктейль и ужин',
+              title: 'Вечерний силуэт',
+              top: 'Платье миди на запах или с драпировкой в области талии',
+              bottom: 'Единая вертикаль цвета для максимальной элегантности',
+              shoes: 'Босоножки с тонкими ремешками или слингбэки',
+              accessory: 'Акцентные серьги и мини-клатч',
+              query: 'вечернее платье миди на запах'
+            },
+            {
+              tag: 'Капсула 02 • Театр и галерея',
+              title: 'Смокинг-эстетика',
+              top: 'Удлиненный жакет-смокинг с атласными лацканами + корсетный топ',
+              bottom: 'Расклешенные от колена брюки со стрелками',
+              shoes: 'Остроносые туфли на шпильке или устойчивом каблуке',
+              accessory: 'Изящный чокер или подвеска в V-зону',
+              query: 'женский смокинг жакет и брюки клеш'
+            },
+            {
+              tag: 'Капсула 03 • Особый случай',
+              title: 'Благородный шелк',
+              top: 'Асимметричный топ на одно плечо из тяжелого шелка',
+              bottom: 'Макси-юбка струящегося кроя по косой',
+              shoes: 'Туфли-лодочки в тон низа',
+              accessory: 'Браслет-кафф и вечерняя сумка',
+              query: 'асимметричный шелковый топ и юбка макси'
+            }
+          ],
+          streetwear: [
+            {
+              tag: 'Капсула 01 • Актуальный стритвир',
+              title: 'Баланс объемов',
+              top: 'Укороченный бомбер из экокожи или плотного хлопка + базовый кроп-лонгслив',
+              bottom: 'Широкие джинсы карго или багги с акцентом на талии',
+              shoes: 'Массивные кроссовки или ботинки на тракторной подошве',
+              accessory: 'Бейсболка из плотного твила и сумка-хобо',
+              query: 'укороченный бомбер и широкие джинсы'
+            },
+            {
+              tag: 'Капсула 02 • Спорт-шик',
+              title: 'Городской ритм',
+              top: 'Худи плотного футера с V-горловиной + прямое пальто поверх',
+              bottom: 'Прямые трикотажные брюки со стрелками',
+              shoes: 'Ретро-кроссовки из замши',
+              accessory: 'Массивные наушники или шоппер',
+              query: 'пальто с худи и прямые брюки'
+            },
+            {
+              tag: 'Капсула 03 • Многослойность',
+              title: 'Деним и фактуры',
+              top: 'Приталенный лонгслив + объемная джинсовая куртка',
+              bottom: 'Джинсовая макси-юбка с высоким разрезом',
+              shoes: 'Казаки или грубые ботинки челси',
+              accessory: 'Широкий ремень и очки в массивной оправе',
+              query: 'джинсовая юбка макси с разрезом'
+            }
+          ]
+        },
+        male: {
+          casual: [
+            {
+              tag: 'Капсула 01 • База на каждый день',
+              title: 'Чистый минимализм',
+              top: 'Плотная футболка из мерсеризованного хлопка + расстегнутая верхняя рубашка (овершот)',
+              bottom: 'Прямые чиносы или джинсы без потертостей правильной длины',
+              shoes: 'Минималистичные кожаные кеды или замшевые дерби',
+              accessory: 'Кожаный ремень в тон обуви и лаконичные часы',
+              query: 'мужской овершот рубашка и прямые чиносы'
+            },
+            {
+              tag: 'Капсула 02 • Уютная база',
+              title: 'Скандинавский кэжуал',
+              top: 'Джемпер или поло с длинным рукавом из тонкой шерсти мериноса',
+              bottom: 'Прямые брюки из плотного хлопка со средней посадкой',
+              shoes: 'Замшевые лоферы или челси',
+              accessory: 'Плетеный ремень и кожаный рюкзак',
+              query: 'мужское вязаное поло меринос и брюки'
+            },
+            {
+              tag: 'Капсула 03 • Выходной день',
+              title: 'Многослойный комфорт',
+              top: 'Базовый лонгслив + стеганый жилет или легкая куртка Харрингтон',
+              bottom: 'Классические прямые джинсы в глубоком оттенке',
+              shoes: 'Кожаные кроссовки в ретро-эстетике',
+              accessory: 'Солнцезащитные очки и часы',
+              query: 'мужская куртка харрингтон и прямые джинсы'
+            }
+          ],
+          smart: [
+            {
+              tag: 'Капсула 01 • Деловой стиль',
+              title: 'Современный Smart Casual',
+              top: 'Неструктурированный пиджак из шерсти/льна + однотонная сорочка или тонкая водолазка',
+              bottom: 'Зауженные к низу брюки со стрелками',
+              shoes: 'Кожаные лоферы или оксфорды',
+              accessory: 'Нагрудный платок и классические часы на стальном или кожаном браслете',
+              query: 'мужской пиджак smart casual и брюки'
+            },
+            {
+              tag: 'Капсула 02 • Офис и встречи',
+              title: 'Итальянская классика',
+              top: 'Рубашка из оксфордского хлопка + тонкий V-образный кардиган',
+              bottom: 'Шерстяные брюки прямого кроя',
+              shoes: 'Замшевые монки или дерби',
+              accessory: 'Кожаный портфель и ремень',
+              query: 'мужская рубашка оксфорд и кардиган'
+            },
+            {
+              tag: 'Капсула 03 • Статус',
+              title: 'Монохромный костюм',
+              top: 'Двубортный или однобортный пиджак в оттенке вашей палитры + футболка премиум-качества',
+              bottom: 'Брюки из той же ткани для создания единой вертикали',
+              shoes: 'Гладкие кожаные лоферы',
+              accessory: 'Минималистичный браслет и очки',
+              query: 'мужской костюм кэжуал однотонный'
+            }
+          ],
+          evening: [
+            {
+              tag: 'Капсула 01 • Вечерний выход',
+              title: 'Темная элегантность',
+              top: 'Приталенная рубашка из сатина или тенсела с расстегнутыми верхними пуговицами + блейзер',
+              bottom: 'Классические темные брюки идеальной посадки',
+              shoes: 'Полированные челси или лоферы из гладкой кожи',
+              accessory: 'Минималистичные часы с темным циферблатом',
+              query: 'мужской вечерний блейзер и темная рубашка'
+            },
+            {
+              tag: 'Капсула 02 • Ресторан и свидание',
+              title: 'Текстурный контраст',
+              top: 'Тонкая водолазка из шелка и кашемира + замшевая куртка или пиджак',
+              bottom: 'Прямые брюки со стрелками',
+              shoes: 'Замшевые лоферы пенни',
+              accessory: 'Кожаный ремень и парфюм с древесными нотами',
+              query: 'мужская водолазка кашемир и замшевая куртка'
+            },
+            {
+              tag: 'Капсула 03 • Торжество',
+              title: 'Безупречный крой',
+              top: 'Структурный пиджак с острыми лацканами + сорочка в светлом оттенке вашей палитры',
+              bottom: 'Брюки с защипами у пояса',
+              shoes: 'Классические дерби',
+              accessory: 'Запонки и часы',
+              query: 'мужской классический костюм с защипами'
+            }
+          ],
+          streetwear: [
+            {
+              tag: 'Капсула 01 • Городской стритвир',
+              title: 'Структурный объем',
+              top: 'Бокс-футболка плотностью 260 г/м² + объемный бомбер или рабочая куртка (Workwear)',
+              bottom: 'Свободные прямые джинсы или брюки карго',
+              shoes: 'Актуальные кроссовки с акцентной подошвой',
+              accessory: 'Сумка кросс-боди и шапка-бини / бейсболка',
+              query: 'мужской бомбер и свободные джинсы'
+            },
+            {
+              tag: 'Капсула 02 • Многослойность',
+              title: 'Техно-кэжуал',
+              top: 'Худи без принтов + укороченное прямое пальто или плащ',
+              bottom: 'Широкие брюки со стрелками из плотной ткани',
+              shoes: 'Массивные дерби или кроссовки',
+              accessory: 'Очки в геометричной оправе',
+              query: 'мужское прямое пальто с худи'
+            },
+            {
+              tag: 'Капсула 03 • Деним',
+              title: 'Total Denim',
+              top: 'Куртка из плотного сырого денима поверх белой или кремовой майки/футболки',
+              bottom: 'Прямые джинсы в тон куртки',
+              shoes: 'Кожаные ботинки на шнуровке',
+              accessory: 'Ремень с массивной пряжкой',
+              query: 'мужская джинсовая куртка и прямые джинсы'
+            }
+          ]
+        }
+      };
+
+      const genderSet = database[isMale ? 'male' : 'female'];
+      return genderSet[goal] || genderSet.casual;
+    }
+
+    // Выбор пола
+    function selectGender(gender, btn) {
+      userProfile.gender = gender;
+      document.querySelectorAll('.gender-btn').forEach(b => {
+        b.classList.remove('bg-sandGold', 'text-charcoal', 'font-bold');
+        b.classList.add('bg-charcoal', 'border', 'border-borderFashion', 'text-creamMuted', 'font-semibold');
+      });
+      btn.classList.remove('bg-charcoal', 'border', 'border-borderFashion', 'text-creamMuted', 'font-semibold');
+      btn.classList.add('bg-sandGold', 'text-charcoal', 'font-bold');
+    }
+
+    // Универсальный выбор карточки на любом шаге
+    function selectOption(category, value, cardEl) {
+      userProfile[category] = value;
+
+      const parentContainer = cardEl.parentElement;
+      parentContainer.querySelectorAll('.opt-card').forEach(card => {
+        card.classList.remove('active', 'bg-graphiteLight', 'border-2', 'border-sandGold');
+        card.classList.add('bg-charcoal', 'border', 'border-borderFashion');
+        const dot = card.querySelector('.check-dot');
+        if (dot) {
+          dot.classList.add('hidden');
+          dot.classList.remove('flex');
+        }
+      });
+
+      cardEl.classList.remove('bg-charcoal', 'border', 'border-borderFashion');
+      cardEl.classList.add('active', 'bg-graphiteLight', 'border-2', 'border-sandGold');
+      const activeDot = cardEl.querySelector('.check-dot');
+      if (activeDot) {
+        activeDot.classList.remove('hidden');
+        activeDot.classList.add('flex');
+      }
+    }
+
+    // Обновление UI прогресс-бара и шагов
+    function updateStepUI() {
+      document.querySelectorAll('.quiz-step').forEach(step => step.classList.add('hidden'));
+      document.getElementById(`step-${currentStep}`).classList.remove('hidden');
+
+      const percent = (currentStep / totalSteps) * 100;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('step-indicator').textContent = `Шаг ${currentStep} из ${totalSteps}`;
+      document.getElementById('step-title-hint').textContent = stepTitles[currentStep];
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      if (currentStep === 1) {
+        prevBtn.classList.add('invisible');
+      } else {
+        prevBtn.classList.remove('invisible');
+      }
+
+      if (currentStep === totalSteps) {
+        nextBtn.textContent = 'Сгенерировать гардероб ✦';
+      } else {
+        nextBtn.textContent = 'Следующий шаг →';
+      }
+    }
+
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI();
+      } else {
+        runAIAnalysis();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      }
+    }
+
+    // Имитация нейросетевого анализа (1.2 сек) и рендер результата
+    function runAIAnalysis() {
+      const quizBox = document.getElementById('quiz-container');
+      const loaderBox = document.getElementById('ai-loader');
+      const resultsBox = document.getElementById('ai-results');
+
+      quizBox.classList.add('hidden');
+      loaderBox.classList.remove('hidden');
+
+      setTimeout(() => {
+        renderStyleResults();
+        loaderBox.classList.add('hidden');
+        resultsBox.classList.remove('hidden');
+        resultsBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 1200);
+    }
+
+    // Заполнение экрана результатов персональными рекомендациями
+    function renderStyleResults() {
+      const bodyInfo = bodyKnowledge[userProfile.body];
+      const skinInfo = skinKnowledge[userProfile.skin];
+      const faceInfo = faceKnowledge[userProfile.face];
+      const genderLabel = userProfile.gender === 'male' ? 'Мужской профиль' : 'Женский профиль';
+
+      document.getElementById('result-headline').textContent = `Силуэт «${bodyInfo.name}» • ${skinInfo.name}`;
+      document.getElementById('result-tags').textContent = `${genderLabel} • Геометрия лица: ${faceInfo.name}`;
+
+      document.getElementById('res-wear').textContent = bodyInfo.wear;
+      document.getElementById('res-avoid').textContent = bodyInfo.avoid;
+
+      document.getElementById('res-palette-desc').textContent = skinInfo.desc;
+      document.getElementById('res-face-advice').textContent = faceInfo.advice;
+
+      // Рендер цветовых кружков палитры
+      const swatchesEl = document.getElementById('res-swatches');
+      swatchesEl.innerHTML = '';
+      skinInfo.colors.forEach(color => {
+        const swatch = document.createElement('div');
+        swatch.className = 'p-2.5 rounded-2xl bg-charcoal border border-borderFashion text-center';
+        swatch.innerHTML = `
+          <div class="w-10 h-10 rounded-full mx-auto border border-white/25 shadow-md mb-2" style="background-color: ${color.hex};"></div>
+          <div class="text-[11px] font-semibold text-cream leading-tight">${color.name}</div>
+          <div class="text-[10px] text-creamMuted mt-0.5">${color.hex}</div>
+        `;
+        swatchesEl.appendChild(swatch);
+      });
+
+      // Рендер 3 капсульных образов
+      const capsules = generateCapsules(userProfile);
+      const capsulesContainer = document.getElementById('capsule-cards');
+      capsulesContainer.innerHTML = '';
+
+      capsules.forEach(cap => {
+        const card = document.createElement('div');
+        card.className = 'bg-graphite border border-borderFashion hover:border-sandGold/50 rounded-3xl p-6 flex flex-col justify-between transition-all';
+        card.innerHTML = `
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sandGold/15 text-sandGold text-[11px] font-bold tracking-wide mb-3">
+              ${cap.tag}
+            </span>
+            <h5 class="font-serif text-2xl font-bold text-cream mb-4">${cap.title}</h5>
+            
+            <ul class="space-y-3 text-xs sm:text-sm text-creamMuted">
+              <li class="p-3 rounded-xl bg-charcoal border border-borderFashion/70">
+                <strong class="text-cream block text-xs uppercase tracking-wider mb-0.5">Верх:</strong>
+                ${cap.top}
+              </li>
+              <li class="p-3 rounded-xl bg-charcoal border border-borderFashion/70">
+                <strong class="text-cream block text-xs uppercase tracking-wider mb-0.5">Низ:</strong>
+                ${cap.bottom}
+              </li>
+              <li class="p-3 rounded-xl bg-charcoal border border-borderFashion/70">
+                <strong class="text-cream block text-xs uppercase tracking-wider mb-0.5">Обувь и детали:</strong>
+                ${cap.shoes}. ${cap.accessory}
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openMarketplaceSearch('${cap.query}')" class="mt-6 w-full py-3.5 rounded-full bg-charcoal hover:bg-sandGold text-sandGold hover:text-charcoal border border-sandGold/40 hover:border-sandGold font-bold text-xs uppercase tracking-wider transition-all">
+            Где купить / Подобрать вещи →
+          </button>
+        `;
+        capsulesContainer.appendChild(card);
+      });
+    }
+
+    // Копирование персонального стиль-гайда в буфер обмена (через document.execCommand)
+    function copyStyleGuide() {
+      const bodyInfo = bodyKnowledge[userProfile.body];
+      const skinInfo = skinKnowledge[userProfile.skin];
+      const faceInfo = faceKnowledge[userProfile.face];
+      const colorsList = skinInfo.colors.map(c => `${c.name} (${c.hex})`).join(', ');
+
+      const textToCopy = [
+        `МОЙ ПЕРСОНАЛЬНЫЙ СТИЛЬ-ГАЙД ОТ AURA STYLE:`,
+        `• Силуэт: ${bodyInfo.name}`,
+        `• Цветотип кожи: ${skinInfo.name}`,
+        `• Подходящая палитра: ${colorsList}`,
+        `• Что носить: ${bodyInfo.wear}`,
+        `• Рекомендации по портретной зоне: ${faceInfo.advice}`
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Персональный стиль-гайд скопирован в буфер обмена!');
+      } catch (err) {
+        showToast('Не удалось скопировать текст.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Имитация перехода в подборку товаров / маркетплейс (готовая точка монетизации)
+    function openMarketplaceSearch(query) {
+      showToast(`Подбираем вещи по запросу: «${query}». Здесь подключаются ваши партнерские ссылки на маркетплейсы и бренды!`);
+    }
+
+    // Сброс квиза для повторного прохождения
+    function restartQuiz() {
+      currentStep = 1;
+      updateStepUI();
+      document.getElementById('ai-results').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('stylist-builder').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Модальное окно для брендов
+    function openBrandModal() {
+      document.getElementById('brand-form-view').classList.remove('hidden');
+      document.getElementById('brand-success-view').classList.add('hidden');
+      const modal = document.getElementById('brand-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBrandModal() {
+      const modal = document.getElementById('brand-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('brand-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeBrandModal();
+    });
+
+    function submitBrandForm(e) {
+      e.preventDefault();
+      document.getElementById('brand-form-view').classList.add('hidden');
+      document.getElementById('brand-success-view').classList.remove('hidden');
+    }
+
+    // Всплывающее уведомление
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
